@@ -1,0 +1,14 @@
+{
+  "name": "watt-agora",
+  "description": "Watt Agora: portal sobre o mercado de energia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && npx wrangler pages dev dist"
+  },
+  "dependencies": { "astro": "^7.5.0", "@astrojs/sitemap": "^3.7.7", "@astrojs/rss": "^4.0.20" }
+}

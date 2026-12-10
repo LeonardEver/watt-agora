@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import CartaoArtigo from "../components/CartaoArtigo.astro";
+import Newsletter from "../components/Newsletter.astro";
+import { todosArtigos, categoria, categorias } from "../lib/artigos";
+import config from "../site.config.mjs";
+
+const artigos = await todosArtigos();
+const manchete = artigos.find((a) => a.data.destaque) ?? artigos[0];
+const demais = artigos.filter((a) => a.id !== manchete.id);
+const comeceAqui = ["como-ler-conta-de-luz", "energia-por-assinatura-como-funciona", "mercado-livre-quem-pode-migrar", "solar-no-telhado-ou-assinatura"]
+  .map((id) => artigos.find((a) => a.id === id))
+  .filter(Boolean);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: config.nome,
+  url: Astro.site!.href,
+  description: config.descricao,
+  inLanguage: "pt-BR",
+  publisher: { "@id": new URL("/#organizacao", Astro.site).href },
+};
+---
+<Base titulo={config.nome} descricao={config.descricao} jsonLd={[schema]}>
+  <div class="container">
+    <section class="destaque" aria-label="Destaque">
+      <a href={`/artigos/${manchete.id}/`} class="manchete">
+        <span class="etiqueta">{categoria(manchete.data.categoria).nome}</span>
+        <h1>{manchete.data.title}</h1>
+        <p>{manchete.data.resumo}</p>
+      </a>
+      <aside class="comece-aqui" aria-labelledby="comece">
+        <h2 id="comece" style="margin-top:0">Para começar</h2>
+        <ol>
+          {comeceAqui.map((a) => <li><a href={`/artigos/${a!.id}/`}>{a!.data.title}</a></li>)}
+        </ol>
+      </aside>
+    </section>
+
+    <section class="secao" aria-labelledby="recentes">
+      <h2 id="recentes">Artigos recentes</h2>
+      <div class="grade grade--3">
+        {demais.map((a) => <CartaoArtigo artigo={a} />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="temas">
+      <h2 id="temas">Explore por tema</h2>
+      <div class="grade grade--3">
+        {categorias.map((c) => (
+          <a href={`/categoria/${c.slug}/`} class="cartao cartao--link">
+            <h3>{c.nome}</h3>
+            <p class="nota" style="margin:0">{c.descricao}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="secao">
+      <Newsletter origem="home" />
+    </section>
+  </div>
+</Base>

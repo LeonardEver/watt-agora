@@ -1,0 +1,10 @@
+---
+interface Props {
+  dados: object | object[];
+}
+const { dados } = Astro.props;
+const lista = Array.isArray(dados) ? dados : [dados];
+---
+{lista.map((item) => (
+  <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, "\\u003c")} />
+))}

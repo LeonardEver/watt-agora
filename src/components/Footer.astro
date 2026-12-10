@@ -1,0 +1,29 @@
+---
+import config from "../site.config.mjs";
+import Icone from "./Icone.astro";
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="container rodape__grade">
+    <div>
+      <a href="/" class="marca marca--rodape">
+        <span class="marca__icone"><Icone nome={config.icone} tamanho={16} /></span>
+        <span class="marca__nome">{config.nome}</span>
+      </a>
+      <p class="rodape__texto">{config.descricao}</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <ul class="rodape__links">
+        {config.rodapeLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/sobre/">Sobre e transparência</a></li>
+        <li><a href="/privacidade/">Privacidade</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container rodape__base">
+    <p>
+      © {ano} {config.nome}. Projeto independente mantido em parceria com a {config.epopNome}.{" "}
+      <a href="/sobre/#transparencia">Saiba como funciona</a>.
+    </p>
+  </div>
+</footer>

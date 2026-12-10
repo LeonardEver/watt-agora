@@ -1,0 +1,101 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Faq from "../../components/Faq.astro";
+import CartaoArtigo from "../../components/CartaoArtigo.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import EpopLink from "../../components/EpopLink.astro";
+import Icone from "../../components/Icone.astro";
+import { todosArtigos, categoria, autor, minutosLeitura, type Artigo } from "../../lib/artigos";
+import { dataLonga } from "../../lib/formato";
+import config from "../../site.config.mjs";
+
+export async function getStaticPaths() {
+  const artigos = await todosArtigos();
+  return artigos.map((artigo) => ({ params: { slug: artigo.id }, props: { artigo, artigos } }));
+}
+
+const { artigo, artigos } = Astro.props as { artigo: Artigo; artigos: Artigo[] };
+const { Content } = await render(artigo);
+const d = artigo.data;
+const cat = categoria(d.categoria);
+const quem = autor(d.autor);
+const atualizado = d.atualizado ?? d.publicado;
+const relacionados = artigos.filter((a) => a.id !== artigo.id && a.data.categoria === d.categoria).concat(artigos.filter((a) => a.id !== artigo.id && a.data.categoria !== d.categoria)).slice(0, 3);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: d.title,
+  description: d.description,
+  abstract: d.resumo,
+  datePublished: d.publicado.toISOString(),
+  dateModified: atualizado.toISOString(),
+  inLanguage: "pt-BR",
+  mainEntityOfPage: url,
+  url,
+  image: new URL("/og.png", Astro.site).href,
+  articleSection: cat.nome,
+  author: { "@type": quem.slug === "redacao" ? "Organization" : "Person", name: quem.nome, url: new URL(`/autor/${quem.slug}/`, Astro.site).href },
+  publisher: { "@id": new URL("/#organizacao", Astro.site).href },
+};
+---
+<Base titulo={d.title} descricao={d.description} tipo="article" jsonLd={[schema]} publicado={d.publicado} atualizado={atualizado}>
+  <div class="container estreito">
+    <Breadcrumbs itens={[{ nome: cat.nome, href: `/categoria/${cat.slug}/` }, { nome: d.title, href: Astro.url.pathname }]} />
+    <article>
+      <header class="artigo-cabecalho">
+        <a href={`/categoria/${cat.slug}/`} class="etiqueta">{cat.nome}</a>
+        <h1 style="margin-top:.5rem">{d.title}</h1>
+        <div class="artigo-meta">
+          <span>Por <a href={`/autor/${quem.slug}/`}>{quem.nome}</a></span>
+          <span>Atualizado em <time datetime={atualizado.toISOString()}>{dataLonga(atualizado)}</time></span>
+          <span>{minutosLeitura(artigo.body ?? "")} min de leitura</span>
+        </div>
+      </header>
+
+      <div class="resumo">
+        <strong>Em 30 segundos</strong>
+        <p>{d.resumo}</p>
+      </div>
+
+      <div class="texto artigo-corpo" style="padding-top:0">
+        <Content />
+      </div>
+
+      {d.ofertaEpop && (
+        <aside class="oferta" aria-labelledby="onde-contratar">
+          <h2 id="onde-contratar">Onde contratar</h2>
+          <p>
+            Uma das empresas que oferecem energia por assinatura é a <EpopLink campanha={`artigo-${artigo.id}`}>{config.epopNome}</EpopLink>.
+            Antes de decidir, compare as condições de pelo menos duas ou três empresas que atendem a sua distribuidora.
+          </p>
+          <p class="nota">Link patrocinado. <a href="/sobre/#transparencia">Entenda nossa relação com a {config.epopNome}</a>.</p>
+        </aside>
+      )}
+
+      <Faq itens={d.faq} />
+
+      <div class="autor-caixa">
+        <span class="marca__icone"><Icone nome="user" tamanho={22} /></span>
+        <div>
+          <strong><a href={`/autor/${quem.slug}/`}>{quem.nome}</a></strong>
+          <div class="nota">{quem.cargo}</div>
+          <p style="margin:.4rem 0 0">{quem.bio}</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="container">
+    <section class="secao" aria-labelledby="leia-tambem">
+      <h2 id="leia-tambem">Leia também</h2>
+      <div class="grade grade--3">
+        {relacionados.map((a) => <CartaoArtigo artigo={a} />)}
+      </div>
+    </section>
+    <Newsletter origem={`artigo-${artigo.id}`} />
+  </div>
+</Base>

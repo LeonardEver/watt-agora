@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CartaoArtigo from "../../components/CartaoArtigo.astro";
+import { todosArtigos, type Artigo } from "../../lib/artigos";
+import autoresDados from "../../data/autores.json";
+
+export async function getStaticPaths() {
+  const artigos = await todosArtigos();
+  return autoresDados.autores.map((autor) => ({
+    params: { slug: autor.slug },
+    props: { autor, artigos: artigos.filter((a) => a.data.autor === autor.slug) },
+  }));
+}
+const { autor, artigos } = Astro.props as { autor: (typeof autoresDados.autores)[number]; artigos: Artigo[] };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: { "@type": autor.slug === "redacao" ? "Organization" : "Person", name: autor.nome, description: autor.bio, jobTitle: autor.cargo },
+};
+---
+<Base titulo={autor.nome} descricao={autor.bio} jsonLd={[schema]}>
+  <div class="container">
+    <Breadcrumbs itens={[{ nome: autor.nome, href: Astro.url.pathname }]} />
+    <header style="padding-block:1rem 1.5rem" class="estreito" >
+      <h1>{autor.nome}</h1>
+      <p class="nota">{autor.cargo}</p>
+      <p class="lead">{autor.bio}</p>
+    </header>
+    <h2>Artigos</h2>
+    <div class="grade grade--3">{artigos.map((a) => <CartaoArtigo artigo={a} />)}</div>
+  </div>
+</Base>

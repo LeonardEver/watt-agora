@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CartaoArtigo from "../../components/CartaoArtigo.astro";
+import { todosArtigos } from "../../lib/artigos";
+const artigos = await todosArtigos();
+---
+<Base titulo="Todos os artigos" descricao="Todos os guias e análises do Watt Agora sobre tarifas, mercado livre de energia, geração distribuída e energia solar.">
+  <div class="container">
+    <Breadcrumbs itens={[{ nome: "Artigos", href: "/artigos/" }]} />
+    <h1 style="margin-top:1rem">Todos os artigos</h1>
+    <div class="grade grade--3">
+      {artigos.map((a) => <CartaoArtigo artigo={a} nivel={2} />)}
+    </div>
+  </div>
+</Base>

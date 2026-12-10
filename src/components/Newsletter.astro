@@ -1,0 +1,21 @@
+---
+import LeadForm from "./LeadForm.astro";
+interface Props {
+  origem?: string;
+}
+const { origem = "geral" } = Astro.props;
+---
+<div id="newsletter">
+  <LeadForm
+    acao="newsletter"
+    variante="escuro"
+    id={`newsletter-${origem}`}
+    titulo="Watt da Semana"
+    descricao="O resumo do setor de energia toda segunda-feira: tarifas, bandeiras, regras novas e o que muda no seu bolso. Grátis."
+    campos={["nome", "email"]}
+    botao="Assinar a newsletter"
+    detalhes={{ origem }}
+    sucesso="Inscrição feita! A próxima edição chega na segunda-feira."
+    consentimentoTexto="e aceito receber a newsletter. Dá para sair quando quiser."
+  />
+</div>

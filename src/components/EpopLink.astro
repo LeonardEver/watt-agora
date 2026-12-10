@@ -1,0 +1,16 @@
+---
+// Todo link para a ePOP sai daqui: marcado como patrocinado (rel="sponsored")
+// e com UTM para medir o tráfego que cada canal envia.
+import config from "../site.config.mjs";
+interface Props {
+  campanha: string;
+  class?: string;
+  caminho?: string;
+}
+const { campanha, class: classe, caminho = "" } = Astro.props;
+const url = new URL(caminho, config.epopUrl);
+url.searchParams.set("utm_source", config.slug);
+url.searchParams.set("utm_medium", "referral");
+url.searchParams.set("utm_campaign", campanha);
+---
+<a href={url.href} rel="sponsored noopener" target="_blank" class={classe}><slot>{config.epopNome}</slot></a>

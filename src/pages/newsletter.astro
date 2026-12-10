@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Newsletter from "../components/Newsletter.astro";
+---
+<Base titulo="Newsletter Watt da Semana" descricao="Receba toda segunda-feira o resumo do mercado de energia: tarifas, bandeiras, mercado livre e geração distribuída, em 5 minutos de leitura.">
+  <div class="container estreito">
+    <Breadcrumbs itens={[{ nome: "Newsletter", href: "/newsletter/" }]} />
+    <div class="texto">
+      <h1>Watt da Semana</h1>
+      <p class="lead">O que mudou no setor de energia e o que isso significa para a sua conta, toda segunda-feira, em 5 minutos de leitura.</p>
+      <h2>O que você recebe</h2>
+      <ul>
+        <li>A bandeira tarifária do mês e quanto ela pesa na conta.</li>
+        <li>Reajustes de distribuidoras e mudanças de regra explicados sem jargão.</li>
+        <li>O andamento da abertura do mercado livre para residências e pequenos negócios.</li>
+        <li>Um guia prático por semana para economizar.</li>
+      </ul>
+    </div>
+    <Newsletter origem="pagina-newsletter" />
+  </div>
+</Base>

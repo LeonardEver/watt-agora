@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import EpopLink from "../components/EpopLink.astro";
+import config from "../site.config.mjs";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: `Sobre o ${config.nome}`,
+  url: new URL("/sobre/", Astro.site).href,
+  about: { "@id": new URL("/#organizacao", Astro.site).href },
+};
+---
+<Base titulo="Sobre e transparência" descricao={`O que é o ${config.nome}, como o conteúdo é feito e qual é a nossa relação com a ${config.epopNome}.`} jsonLd={[schema]}>
+  <div class="container estreito">
+    <Breadcrumbs itens={[{ nome: "Sobre", href: "/sobre/" }]} />
+    <article class="texto">
+      <h1>Sobre o {config.nome}</h1>
+      <p class="lead">{config.sobre.oQueE}</p>
+
+      <h2 id="transparencia">Transparência: nossa relação com a {config.epopNome}</h2>
+      <p>
+        O {config.nome} é mantido em parceria com a <EpopLink campanha="sobre">{config.epopNome}</EpopLink>, empresa do setor de energia.
+        A {config.epopNome} pode aparecer no conteúdo como uma das opções disponíveis no mercado. Quando isso acontece, ela é sempre
+        apresentada ao lado de outras alternativas, e os links para o site dela são marcados como patrocinados.
+      </p>
+      <p>{config.sobre.regraEditorial}</p>
+      <p>
+        Os contatos enviados pelos formulários deste site podem ser compartilhados com a {config.epopNome} para retorno sobre o
+        assunto solicitado. Detalhes na <a href="/privacidade/">política de privacidade</a>.
+      </p>
+
+      <h2>Como o conteúdo é feito</h2>
+      <p>{config.sobre.metodo}</p>
+
+      {config.sobre.outrosProjetos?.length > 0 && (
+        <>
+          <h2>Outros projetos da mesma parceria</h2>
+          <ul>
+            {config.sobre.outrosProjetos.map((p) => (
+              <li><a href={p.url}>{p.nome}</a>: {p.descricao}</li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <h2>Fale com a gente</h2>
+      <p>
+        Encontrou um erro ou quer sugerir uma pauta? Escreva para <a href={`mailto:${config.contatoEmail}`}>{config.contatoEmail}</a>.
+        Corrigimos e indicamos a data de atualização.
+      </p>
+    </article>
+  </div>
+</Base>

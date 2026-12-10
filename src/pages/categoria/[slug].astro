@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CartaoArtigo from "../../components/CartaoArtigo.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import { todosArtigos, categorias, type Artigo } from "../../lib/artigos";
+
+export async function getStaticPaths() {
+  const artigos = await todosArtigos();
+  return categorias.map((cat) => ({
+    params: { slug: cat.slug },
+    props: { cat, artigos: artigos.filter((a) => a.data.categoria === cat.slug) },
+  }));
+}
+const { cat, artigos } = Astro.props as { cat: (typeof categorias)[number]; artigos: Artigo[] };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: cat.nome,
+  description: cat.descricao,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  hasPart: artigos.map((a) => ({ "@type": "Article", headline: a.data.title, url: new URL(`/artigos/${a.id}/`, Astro.site).href })),
+};
+---
+<Base titulo={`${cat.nome}: guias e notícias`} descricao={cat.descricao} jsonLd={[schema]}>
+  <div class="container">
+    <Breadcrumbs itens={[{ nome: cat.nome, href: Astro.url.pathname }]} />
+    <header style="padding-block:1rem 1.5rem">
+      <h1>{cat.nome}</h1>
+      <p class="lead">{cat.descricao}</p>
+    </header>
+    {artigos.length ? (
+      <div class="grade grade--3">{artigos.map((a) => <CartaoArtigo artigo={a} nivel={2} />)}</div>
+    ) : (
+      <p>Novos artigos sobre este tema em breve.</p>
+    )}
+    <section class="secao"><Newsletter origem={`categoria-${cat.slug}`} /></section>
+  </div>
+</Base>

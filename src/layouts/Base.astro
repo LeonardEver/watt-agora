@@ -1,0 +1,78 @@
+---
+import config from "../site.config.mjs";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
+import "../styles/base.css";
+import "../styles/tema.css";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  tipo?: "website" | "article";
+  jsonLd?: object[];
+  noindex?: boolean;
+  imagem?: string;
+  publicado?: Date;
+  atualizado?: Date;
+}
+
+const { titulo, descricao, tipo = "website", jsonLd = [], noindex = false, imagem = "/og.png", publicado, atualizado } = Astro.props;
+const site = Astro.site!;
+const canonico = new URL(Astro.url.pathname, site).href;
+// O nome do site entra no fim do título só quando cabe (~65 caracteres).
+const comSufixo = `${titulo} | ${config.nome}`;
+const tituloCompleto = titulo === config.nome ? `${config.nome}: ${config.slogan}` : comSufixo.length <= 65 ? comSufixo : titulo;
+const imagemUrl = new URL(imagem, site).href;
+
+const organizacao = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": new URL("/#organizacao", site).href,
+  name: config.nome,
+  url: site.href,
+  logo: new URL("/logo.png", site).href,
+  description: config.descricao,
+  ...(config.contatoEmail ? { email: config.contatoEmail } : {}),
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    <meta name="theme-color" content={config.cores.principal} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {config.rss && <link rel="alternate" type="application/rss+xml" title={config.nome} href="/rss.xml" />}
+
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content={config.nome} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={imagemUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompleto} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={imagemUrl} />
+    {publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+    {atualizado && <meta property="article:modified_time" content={atualizado.toISOString()} />}
+
+    <JsonLd dados={[organizacao, ...jsonLd]} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

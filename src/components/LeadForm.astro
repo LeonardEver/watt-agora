@@ -1,0 +1,176 @@
+---
+// Formulário de lead reutilizável. Envia para /api/lead (Cloudflare Pages
+// Function), que grava na planilha. Cada formulário informa a "ação" que o
+// visitante tomou (newsletter, simulacao, pergunta, relatorio, indicacao...).
+import config from "../site.config.mjs";
+
+type Campo = "nome" | "email" | "telefone" | "cep" | "mensagem";
+interface Props {
+  acao: string;
+  titulo?: string;
+  descricao?: string;
+  campos?: Campo[];
+  botao?: string;
+  detalhes?: Record<string, unknown>;
+  variante?: "claro" | "escuro";
+  id?: string;
+  rotuloMensagem?: string;
+  placeholderMensagem?: string;
+  sucesso?: string;
+  nivelTitulo?: 2 | 3;
+  consentimentoTexto?: string;
+}
+
+const {
+  acao,
+  titulo,
+  descricao,
+  campos = ["nome", "email"],
+  botao = "Enviar",
+  detalhes = {},
+  variante = "claro",
+  id,
+  rotuloMensagem = "Mensagem",
+  placeholderMensagem = "",
+  sucesso = "Pronto! Recebemos seus dados.",
+  nivelTitulo = 2,
+  consentimentoTexto = "e aceito receber contato sobre este assunto.",
+} = Astro.props;
+
+const uid = id ?? `form-${acao}`;
+const Titulo = nivelTitulo === 3 ? "h3" : "h2";
+const soTelefone = campos.includes("telefone") && !campos.includes("email");
+---
+<form
+  class:list={["lead-form", `lead-form--${variante}`]}
+  id={uid}
+  data-lead-form
+  data-acao={acao}
+  data-site={config.nome}
+  data-sucesso={sucesso}
+  novalidate
+>
+  {titulo && <Titulo class="lead-form__titulo">{titulo}</Titulo>}
+  {descricao && <p class="lead-form__descricao">{descricao}</p>}
+
+  <div class="lead-form__campos">
+    {campos.includes("nome") && (
+      <label class="campo">
+        <span>Nome</span>
+        <input type="text" name="nome" autocomplete="name" maxlength="120" required />
+      </label>
+    )}
+    {campos.includes("email") && (
+      <label class="campo">
+        <span>E-mail</span>
+        <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="160" required />
+      </label>
+    )}
+    {campos.includes("telefone") && (
+      <label class="campo">
+        <span>WhatsApp{soTelefone ? "" : " (opcional)"}</span>
+        <input type="tel" name="telefone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(71) 99999-9999" required={soTelefone} />
+      </label>
+    )}
+    {campos.includes("cep") && (
+      <label class="campo">
+        <span>CEP</span>
+        <input type="text" name="cep" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" pattern="\d{5}-?\d{3}" required />
+      </label>
+    )}
+    {campos.includes("mensagem") && (
+      <label class="campo campo--largo">
+        <span>{rotuloMensagem}</span>
+        <textarea name="mensagem" rows="4" maxlength="3000" placeholder={placeholderMensagem} required></textarea>
+      </label>
+    )}
+  </div>
+
+  <input type="hidden" name="detalhes" value={JSON.stringify(detalhes)} />
+  <div class="hp" aria-hidden="true">
+    <label>Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <label class="consentimento">
+    <input type="checkbox" name="consentimento" required />
+    <span>Li a <a href="/privacidade/">política de privacidade</a> {consentimentoTexto}</span>
+  </label>
+
+  <button type="submit" class="botao botao--primario">{botao}</button>
+  <p class="lead-form__status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const CHAVE_UTM = "utm-origem";
+
+  function lerUtms(): Record<string, string> {
+    try {
+      const params = new URLSearchParams(location.search);
+      const novos: Record<string, string> = {};
+      for (const chave of ["utm_source", "utm_medium", "utm_campaign"]) {
+        const valor = params.get(chave);
+        if (valor) novos[chave] = valor;
+      }
+      if (Object.keys(novos).length) sessionStorage.setItem(CHAVE_UTM, JSON.stringify(novos));
+      return JSON.parse(sessionStorage.getItem(CHAVE_UTM) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  const utms = lerUtms();
+
+  document.querySelectorAll<HTMLFormElement>("form[data-lead-form]").forEach((form) => {
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const status = form.querySelector<HTMLElement>(".lead-form__status")!;
+      const botao = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      status.textContent = "";
+      status.classList.remove("erro");
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const dados = new FormData(form);
+      const corpo: Record<string, unknown> = {
+        site: form.dataset.site,
+        acao: form.dataset.acao,
+        pagina: location.pathname,
+        consentimento: dados.get("consentimento") === "on",
+        ...utms,
+      };
+      for (const campo of ["nome", "email", "telefone", "cep", "mensagem", "detalhes", "website"]) {
+        const valor = dados.get(campo);
+        if (typeof valor === "string" && valor) corpo[campo] = valor;
+      }
+
+      botao.disabled = true;
+      const textoBotao = botao.textContent;
+      botao.textContent = "Enviando…";
+      try {
+        const resposta = await fetch("/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(corpo),
+        });
+        const retorno = await resposta.json().catch(() => ({}));
+        if (!resposta.ok || !retorno.ok) throw new Error(retorno.erro || "Falha no envio");
+        form.classList.add("lead-form--enviado");
+        status.textContent = form.dataset.sucesso || "Pronto!";
+        form.dispatchEvent(new CustomEvent("lead:enviado", { bubbles: true, detail: corpo }));
+        form.querySelectorAll("input, textarea, button").forEach((el) => el.setAttribute("disabled", ""));
+      } catch (erro) {
+        status.textContent =
+          erro instanceof Error && erro.message !== "Failed to fetch"
+            ? erro.message
+            : "Não foi possível enviar agora. Tente de novo em instantes.";
+        status.classList.add("erro");
+        botao.disabled = false;
+      } finally {
+        botao.textContent = textoBotao;
+      }
+    });
+  });
+</script>

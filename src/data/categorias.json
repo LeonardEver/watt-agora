@@ -1,0 +1,7 @@
+[
+  { "slug": "mercado-livre", "nome": "Mercado Livre", "descricao": "Como funciona o Ambiente de Contratação Livre, quem pode migrar e o calendário de abertura para residências e pequenos negócios." },
+  { "slug": "geracao-distribuida", "nome": "Geração Distribuída", "descricao": "Energia por assinatura, geração compartilhada, cooperativas e as regras da Lei 14.300." },
+  { "slug": "tarifas", "nome": "Tarifas", "descricao": "Bandeiras tarifárias, reajustes das distribuidoras e o que compõe o preço da energia." },
+  { "slug": "solar", "nome": "Solar", "descricao": "Painéis no telhado, retorno do investimento e quando a energia solar compensa." },
+  { "slug": "guias", "nome": "Guias", "descricao": "Passo a passo prático para entender e reduzir a conta de luz." }
+]

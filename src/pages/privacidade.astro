@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import config from "../site.config.mjs";
+---
+<Base titulo="Política de privacidade" descricao={`Como o ${config.nome} trata os dados enviados pelos formulários, conforme a LGPD.`}>
+  <div class="container estreito">
+    <Breadcrumbs itens={[{ nome: "Privacidade", href: "/privacidade/" }]} />
+    <article class="texto">
+      <h1>Política de privacidade</h1>
+      <p class="lead">Explicamos de forma direta quais dados coletamos, por que e o que você pode pedir, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+      <h2>Quais dados coletamos</h2>
+      <p>Só coletamos o que você digita nos nossos formulários: nome, e-mail, WhatsApp, CEP e mensagem, conforme o formulário. Junto, registramos a página de onde o envio foi feito, a ação escolhida (por exemplo, assinar a newsletter ou receber uma simulação) e, quando houver, os parâmetros de campanha (UTM) do link pelo qual você chegou.</p>
+
+      <h2>Para que usamos</h2>
+      <ul>
+        <li>Enviar o que você pediu: newsletter, resultado de simulação, relatório, resposta ou indicação.</li>
+        <li>Entrar em contato sobre o assunto que você solicitou.</li>
+        <li>Entender quais conteúdos geram mais interesse, de forma agregada.</li>
+      </ul>
+
+      <h2>Com quem compartilhamos</h2>
+      <p>Este projeto é mantido em parceria com a {config.epopNome}. Os dados enviados nos formulários podem ser compartilhados com a {config.epopNome} para contato sobre o assunto que você solicitou. Não vendemos dados. Os dados ficam armazenados em ferramentas de terceiros com padrões de segurança reconhecidos (Cloudflare e Google).</p>
+
+      <h2>Cookies</h2>
+      <p>Não usamos cookies de publicidade. Para saber de qual campanha você veio, guardamos esses parâmetros apenas durante a sua visita, no próprio navegador. Podemos usar estatísticas de acesso sem cookies e sem identificação pessoal.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, ou cancelar o recebimento de comunicações. Basta escrever para <a href={`mailto:${config.contatoEmail}`}>{config.contatoEmail}</a>.</p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>Guardamos os dados enquanto forem necessários para a finalidade informada ou até você pedir a exclusão.</p>
+
+      <p class="nota">Última atualização: {new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}.</p>
+    </article>
+  </div>
+</Base>

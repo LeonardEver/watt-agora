@@ -1,0 +1,16 @@
+---
+// Aviso de que os valores da página são estimativas.
+// Some sozinho quando o arquivo de dados tiver "exemplo": false.
+import Icone from "./Icone.astro";
+interface Props {
+  ativo: boolean;
+  texto?: string;
+}
+const { ativo, texto = "Valores estimados, para referência." } = Astro.props;
+---
+{ativo && (
+  <div class="aviso-exemplo" role="note">
+    <Icone nome="info" tamanho={18} />
+    <span>{texto}</span>
+  </div>
+)}

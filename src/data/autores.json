@@ -1,0 +1,12 @@
+{
+  "exemplo": true,
+  "_leia": "Troque pela equipe real: nome, cargo e bio de quem escreve aumentam a confiança (E-E-A-T). Depois mude exemplo para false.",
+  "autores": [
+    {
+      "slug": "redacao",
+      "nome": "Redação Watt Agora",
+      "cargo": "Equipe editorial",
+      "bio": "Equipe que acompanha regulação, tarifas e novidades do setor elétrico, com base em fontes oficiais como ANEEL, CCEE e Ministério de Minas e Energia."
+    }
+  ]
+}

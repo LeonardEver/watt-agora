@@ -1,0 +1,30 @@
+---
+import JsonLd from "./JsonLd.astro";
+interface Props {
+  itens: { pergunta: string; resposta: string }[];
+  titulo?: string;
+  schema?: boolean;
+}
+const { itens, titulo = "Perguntas frequentes", schema = true } = Astro.props;
+const dados = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: itens.map((i) => ({
+    "@type": "Question",
+    name: i.pergunta,
+    acceptedAnswer: { "@type": "Answer", text: i.resposta },
+  })),
+};
+---
+{itens.length > 0 && (
+  <section class="faq" aria-labelledby="faq-titulo">
+    <h2 id="faq-titulo">{titulo}</h2>
+    {itens.map((i) => (
+      <details>
+        <summary>{i.pergunta}</summary>
+        <p>{i.resposta}</p>
+      </details>
+    ))}
+    {schema && <JsonLd dados={dados} />}
+  </section>
+)}
