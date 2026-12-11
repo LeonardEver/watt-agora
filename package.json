@@ -4,11 +4,19 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.23.4" },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro build && npx wrangler pages dev dist"
   },
-  "dependencies": { "astro": "^7.5.0", "@astrojs/sitemap": "^3.7.7", "@astrojs/rss": "^4.0.20" }
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "astro": "^7.5.0"
+  }
 }

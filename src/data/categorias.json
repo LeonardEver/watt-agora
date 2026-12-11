@@ -1,7 +1,32 @@
 [
-  { "slug": "mercado-livre", "nome": "Mercado Livre", "descricao": "Como funciona o Ambiente de Contratação Livre, quem pode migrar e o calendário de abertura para residências e pequenos negócios." },
-  { "slug": "geracao-distribuida", "nome": "Geração Distribuída", "descricao": "Energia por assinatura, geração compartilhada, cooperativas e as regras da Lei 14.300." },
-  { "slug": "tarifas", "nome": "Tarifas", "descricao": "Bandeiras tarifárias, reajustes das distribuidoras e o que compõe o preço da energia." },
-  { "slug": "solar", "nome": "Solar", "descricao": "Painéis no telhado, retorno do investimento e quando a energia solar compensa." },
-  { "slug": "guias", "nome": "Guias", "descricao": "Passo a passo prático para entender e reduzir a conta de luz." }
+  {
+    "slug": "mercado-livre",
+    "nome": "Mercado Livre",
+    "descricao": "Como funciona o Ambiente de Contratação Livre, quem pode migrar e o calendário de abertura para residências e pequenos negócios.",
+    "cor": "#1F4FD8"
+  },
+  {
+    "slug": "geracao-distribuida",
+    "nome": "Geração Distribuída",
+    "descricao": "Energia por assinatura, geração compartilhada, cooperativas e as regras da Lei 14.300.",
+    "cor": "#0B7A5E"
+  },
+  {
+    "slug": "tarifas",
+    "nome": "Tarifas",
+    "descricao": "Bandeiras tarifárias, reajustes das distribuidoras e o que compõe o preço da energia.",
+    "cor": "#D62B2E"
+  },
+  {
+    "slug": "solar",
+    "nome": "Solar",
+    "descricao": "Painéis no telhado, retorno do investimento e quando a energia solar compensa.",
+    "cor": "#E07800"
+  },
+  {
+    "slug": "guias",
+    "nome": "Guias",
+    "descricao": "Passo a passo prático para entender e reduzir a conta de luz.",
+    "cor": "#15203B"
+  }
 ]

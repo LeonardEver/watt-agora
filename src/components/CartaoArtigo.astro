@@ -1,18 +1,21 @@
 ---
 import type { Artigo } from "../lib/artigos";
 import { categoria } from "../lib/artigos";
-import { dataCurta } from "../lib/formato";
+import { dataLonga } from "../lib/formato";
 interface Props {
   artigo: Artigo;
   nivel?: 2 | 3;
+  grande?: boolean;
 }
-const { artigo, nivel = 3 } = Astro.props;
+const { artigo, nivel = 3, grande = false } = Astro.props;
 const cat = categoria(artigo.data.categoria);
 const Titulo = nivel === 2 ? "h2" : "h3";
+const data = artigo.data.atualizado ?? artigo.data.publicado;
 ---
-<a href={`/artigos/${artigo.id}/`} class="cartao cartao--link cartao-artigo">
-  <span class="etiqueta">{cat.nome}</span>
-  <Titulo class="cartao-artigo__titulo">{artigo.data.title}</Titulo>
-  <p>{artigo.data.description}</p>
-  <span class="nota">Atualizado em {dataCurta(artigo.data.atualizado ?? artigo.data.publicado)}</span>
+<a href={`/artigos/${artigo.id}/`} class:list={["materia", { "materia--grande": grande }]} style={`--cor-tema:${cat.cor}`}>
+  {grande && <div class="materia__bloco" aria-hidden="true"><span>{cat.nome}</span></div>}
+  <span class="materia__tema">{cat.nome}</span>
+  <Titulo class="materia__titulo">{artigo.data.title}</Titulo>
+  <p>{grande ? artigo.data.resumo : artigo.data.description}</p>
+  <time class="materia__data" datetime={data.toISOString()}>Atualizado em {dataLonga(data)}</time>
 </a>

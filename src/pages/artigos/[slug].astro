@@ -6,7 +6,6 @@ import Faq from "../../components/Faq.astro";
 import CartaoArtigo from "../../components/CartaoArtigo.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import EpopLink from "../../components/EpopLink.astro";
-import Icone from "../../components/Icone.astro";
 import { todosArtigos, categoria, autor, minutosLeitura, type Artigo } from "../../lib/artigos";
 import { dataLonga } from "../../lib/formato";
 import config from "../../site.config.mjs";
@@ -46,10 +45,11 @@ const schema = {
   <div class="container estreito">
     <Breadcrumbs itens={[{ nome: cat.nome, href: `/categoria/${cat.slug}/` }, { nome: d.title, href: Astro.url.pathname }]} />
     <article>
-      <header class="artigo-cabecalho">
-        <a href={`/categoria/${cat.slug}/`} class="etiqueta">{cat.nome}</a>
-        <h1 style="margin-top:.5rem">{d.title}</h1>
-        <div class="artigo-meta">
+      <header class="materia-topo entra">
+        <a href={`/categoria/${cat.slug}/`} class="materia__tema" style={`--cor-tema:${cat.cor};text-decoration:none`}>{cat.nome}</a>
+        <h1>{d.title}</h1>
+        <p class="linha-fina">{d.description}</p>
+        <div class="meta">
           <span>Por <a href={`/autor/${quem.slug}/`}>{quem.nome}</a></span>
           <span>Atualizado em <time datetime={atualizado.toISOString()}>{dataLonga(atualizado)}</time></span>
           <span>{minutosLeitura(artigo.body ?? "")} min de leitura</span>
@@ -61,7 +61,7 @@ const schema = {
         <p>{d.resumo}</p>
       </div>
 
-      <div class="texto artigo-corpo" style="padding-top:0">
+      <div class="texto corpo" style="padding-top:0">
         <Content />
       </div>
 
@@ -72,14 +72,14 @@ const schema = {
             Uma das empresas que oferecem energia por assinatura é a <EpopLink campanha={`artigo-${artigo.id}`}>{config.epopNome}</EpopLink>.
             Antes de decidir, compare as condições de pelo menos duas ou três empresas que atendem a sua distribuidora.
           </p>
-          <p class="nota">Link patrocinado. <a href="/sobre/#transparencia">Entenda nossa relação com a {config.epopNome}</a>.</p>
+          <p class="nota" style="margin:0">Link patrocinado. <a href="/sobre/#transparencia">Entenda nossa relação com a {config.epopNome}</a>.</p>
         </aside>
       )}
 
       <Faq itens={d.faq} />
 
-      <div class="autor-caixa">
-        <span class="marca__icone"><Icone nome="user" tamanho={22} /></span>
+      <div class="autor">
+        <span class="autor__inicial" aria-hidden="true">{quem.nome.charAt(0)}</span>
         <div>
           <strong><a href={`/autor/${quem.slug}/`}>{quem.nome}</a></strong>
           <div class="nota">{quem.cargo}</div>
@@ -92,7 +92,7 @@ const schema = {
   <div class="container">
     <section class="secao" aria-labelledby="leia-tambem">
       <h2 id="leia-tambem">Leia também</h2>
-      <div class="grade grade--3">
+      <div class="lista-materias">
         {relacionados.map((a) => <CartaoArtigo artigo={a} />)}
       </div>
     </section>

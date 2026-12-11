@@ -9,7 +9,7 @@ const artigos = await todosArtigos();
   <div class="container">
     <Breadcrumbs itens={[{ nome: "Artigos", href: "/artigos/" }]} />
     <h1 style="margin-top:1rem">Todos os artigos</h1>
-    <div class="grade grade--3">
+    <div class="lista-materias">
       {artigos.map((a) => <CartaoArtigo artigo={a} nivel={2} />)}
     </div>
   </div>

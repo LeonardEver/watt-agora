@@ -11,6 +11,7 @@ const demais = artigos.filter((a) => a.id !== manchete.id);
 const comeceAqui = ["como-ler-conta-de-luz", "energia-por-assinatura-como-funciona", "mercado-livre-quem-pode-migrar", "solar-no-telhado-ou-assinatura"]
   .map((id) => artigos.find((a) => a.id === id))
   .filter(Boolean);
+const cat = categoria(manchete.data.categoria);
 
 const schema = {
   "@context": "https://schema.org",
@@ -23,42 +24,61 @@ const schema = {
 };
 ---
 <Base titulo={config.nome} descricao={config.descricao} jsonLd={[schema]}>
-  <div class="container">
-    <section class="destaque" aria-label="Destaque">
-      <a href={`/artigos/${manchete.id}/`} class="manchete">
-        <span class="etiqueta">{categoria(manchete.data.categoria).nome}</span>
-        <h1>{manchete.data.title}</h1>
-        <p>{manchete.data.resumo}</p>
-      </a>
-      <aside class="comece-aqui" aria-labelledby="comece">
-        <h2 id="comece" style="margin-top:0">Para começar</h2>
+  <section class="capa" aria-label="Manchete">
+    <div class="container capa__grade">
+      <div class="entra">
+        <a class="capa__chapeu" href={`/categoria/${cat.slug}/`}>{cat.nome}, manchete da semana</a>
+        <h1><a href={`/artigos/${manchete.id}/`}>{manchete.data.title}</a></h1>
+        <p class="capa__linha-fina">{manchete.data.resumo}</p>
+        <a class="botao botao--primario" href={`/artigos/${manchete.id}/`}>Ler a matéria</a>
+      </div>
+      <aside class="capa__indice" aria-labelledby="comece">
+        <h2 id="comece">Comece por aqui</h2>
         <ol>
           {comeceAqui.map((a) => <li><a href={`/artigos/${a!.id}/`}>{a!.data.title}</a></li>)}
         </ol>
       </aside>
-    </section>
+    </div>
+    <svg class="fios" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="40" y="20" width="10" height="130" fill="currentColor" />
+      <rect x="20" y="30" width="50" height="7" fill="currentColor" />
+      <rect x="1390" y="20" width="10" height="130" fill="currentColor" />
+      <rect x="1370" y="30" width="50" height="7" fill="currentColor" />
+      <path class="fio" d="M25 37 Q720 150 1375 37" />
+      <path class="fio" d="M45 37 Q720 128 1395 37" />
+      <path class="fio" d="M65 37 Q720 108 1415 37" />
+      <path class="corrente" d="M45 37 Q720 128 1395 37" />
+      <g fill="currentColor">
+        <path d="M402 76c6-7 14-8 20-3 3-3 7-4 11-2-4 1-6 3-7 6-4 6-14 6-19 3l-5-4z" />
+        <path d="M430 79l2 9M418 79l-2 9" stroke="currentColor" stroke-width="2" />
+        <path d="M968 84c5-6 12-7 17-3 3-2 6-3 9-2-3 1-5 3-6 5-4 5-12 5-16 3l-4-3z" />
+        <path d="M992 87l2 8M982 87l-2 8" stroke="currentColor" stroke-width="2" />
+      </g>
+    </svg>
+  </section>
 
+  <div class="container">
     <section class="secao" aria-labelledby="recentes">
-      <h2 id="recentes">Artigos recentes</h2>
-      <div class="grade grade--3">
-        {demais.map((a) => <CartaoArtigo artigo={a} />)}
+      <h2 id="recentes">Nesta edição</h2>
+      <div class="revista">
+        {demais.map((a, i) => <CartaoArtigo artigo={a} grande={i === 0} />)}
       </div>
     </section>
+  </div>
 
-    <section aria-labelledby="temas">
-      <h2 id="temas">Explore por tema</h2>
-      <div class="grade grade--3">
-        {categorias.map((c) => (
-          <a href={`/categoria/${c.slug}/`} class="cartao cartao--link">
-            <h3>{c.nome}</h3>
-            <p class="nota" style="margin:0">{c.descricao}</p>
-          </a>
-        ))}
-      </div>
-    </section>
+  <section aria-labelledby="temas-titulo">
+    <div class="container"><h2 id="temas-titulo" style="margin-top:0">Escolha um assunto</h2></div>
+    <div class="temas">
+      {categorias.map((c) => (
+        <a href={`/categoria/${c.slug}/`} class="tema" style={`--cor-tema:${c.cor}`}>
+          <strong>{c.nome}</strong>
+          <span>{c.descricao}</span>
+        </a>
+      ))}
+    </div>
+  </section>
 
-    <section class="secao">
-      <Newsletter origem="home" />
-    </section>
+  <div class="container secao">
+    <Newsletter origem="home" />
   </div>
 </Base>

@@ -23,17 +23,19 @@ const schema = {
 };
 ---
 <Base titulo={`${cat.nome}: guias e notícias`} descricao={cat.descricao} jsonLd={[schema]}>
-  <div class="container">
-    <Breadcrumbs itens={[{ nome: cat.nome, href: Astro.url.pathname }]} />
-    <header style="padding-block:1rem 1.5rem">
-      <h1>{cat.nome}</h1>
+  <header class="cabecalho-tema" style={`--cor-tema:${cat.cor}`}>
+    <div class="container">
+      <Breadcrumbs itens={[{ nome: cat.nome, href: Astro.url.pathname }]} />
+      <h1 style="margin-top:1.5rem">{cat.nome}</h1>
       <p class="lead">{cat.descricao}</p>
-    </header>
+    </div>
+  </header>
+  <div class="container secao">
     {artigos.length ? (
-      <div class="grade grade--3">{artigos.map((a) => <CartaoArtigo artigo={a} nivel={2} />)}</div>
+      <div class="lista-materias">{artigos.map((a) => <CartaoArtigo artigo={a} nivel={2} />)}</div>
     ) : (
       <p>Novos artigos sobre este tema em breve.</p>
     )}
-    <section class="secao"><Newsletter origem={`categoria-${cat.slug}`} /></section>
   </div>
+  <div class="container"><Newsletter origem={`categoria-${cat.slug}`} /></div>
 </Base>

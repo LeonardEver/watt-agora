@@ -7,7 +7,7 @@ const atual = Astro.url.pathname;
   <div class="container topo__linha">
     <a href="/" class="marca" aria-label={`${config.nome}, página inicial`}>
       <span class="marca__icone"><Icone nome={config.icone} tamanho={18} /></span>
-      <span class="marca__nome">{config.nome}</span>
+      <span class="marca__nome">{config.marcaTexto ?? config.nome}</span>
     </a>
     <nav class="menu" aria-label="Principal">
       <ul>

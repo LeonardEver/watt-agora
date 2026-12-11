@@ -7,7 +7,9 @@ export default {
   descricao:
     "Notícias, guias e análises sobre o mercado de energia no Brasil: tarifas, mercado livre, geração distribuída e solar, explicados sem jargão.",
   icone: "zap",
-  cores: { principal: "#DC2626", escura: "#111827", clara: "#FEF2F2" },
+  cores: { principal: "#FFCB05", escura: "#15203B", clara: "#FFF4BF" },
+  corIconeLogo: "#15203B",
+  marcaTexto: "Watt Agora",
   nav: [
     { label: "Mercado Livre", href: "/categoria/mercado-livre/" },
     { label: "Geração Distribuída", href: "/categoria/geracao-distribuida/" },
